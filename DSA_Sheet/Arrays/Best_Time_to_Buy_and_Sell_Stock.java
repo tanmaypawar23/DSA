@@ -1,0 +1,22 @@
+package DSA_Sheet.Arrays;
+
+public class Best_Time_to_Buy_and_Sell_Stock {
+    public static int maxProfit(int[] prices) {
+        int maxProfit = 0;
+        int bestBuy = prices[0];
+
+        for (int i = 1; i < prices.length; i++) {
+            if (prices[i] > bestBuy) {
+                maxProfit = Math.max(maxProfit, prices[i] - bestBuy);
+            }
+            bestBuy = Math.min(bestBuy, prices[i]);
+        }
+
+        return maxProfit;
+    }
+
+    public static void main(String[] args) {
+        int prices[] = { 7, 1, 2, 3, 4, 5, 6 };
+        System.out.println(maxProfit(prices));
+    }
+}
